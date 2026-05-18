@@ -1,0 +1,94 @@
+# =============================================================================
+# RWA Protocol — Documented GraphQL Queries (rubric requires 5)
+#
+# Run these against the deployed subgraph endpoint once it has synced.
+# Each is annotated with what it demonstrates.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Query 1 — Active governance proposals with live vote tallies.
+# Demonstrates: entity relations + derived aggregate fields.
+# ---------------------------------------------------------------------------
+query ActiveProposals {
+  proposals(orderBy: createdAtBlock, orderDirection: desc, first: 10) {
+    id
+    proposer
+    description
+    voteStart
+    voteEnd
+    forVotes
+    againstVotes
+    abstainVotes
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Query 2 — Full vote history for one proposal (replace the id).
+# Demonstrates: @derivedFrom reverse lookup from Proposal -> VoteCast.
+# ---------------------------------------------------------------------------
+query VotesForProposal {
+  proposal(id: "REPLACE_WITH_PROPOSAL_ID") {
+    description
+    forVotes
+    againstVotes
+    votes(orderBy: timestamp, orderDirection: asc) {
+      voter
+      support
+      weight
+      reason
+      timestamp
+    }
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Query 3 — Recent vault deposits.
+# Demonstrates: indexing ERC-4626 standard events, time ordering.
+# ---------------------------------------------------------------------------
+query RecentVaultDeposits {
+  vaultDeposits(orderBy: timestamp, orderDirection: desc, first: 15) {
+    id
+    sender
+    owner
+    assets
+    shares
+    timestamp
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Query 4 — AMM swap activity for a specific account.
+# Demonstrates: filtered queries with a where-clause on an indexed field.
+# ---------------------------------------------------------------------------
+query SwapsByAccount {
+  swaps(
+    where: { sender: "REPLACE_WITH_ADDRESS_LOWERCASE" }
+    orderBy: timestamp
+    orderDirection: desc
+    first: 20
+  ) {
+    id
+    amount0In
+    amount1In
+    amount0Out
+    amount1Out
+    to
+    timestamp
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Query 5 — Protocol-wide aggregate statistics (singleton).
+# Demonstrates: a running-counter singleton maintained across all handlers.
+# ---------------------------------------------------------------------------
+query ProtocolStats {
+  protocolStat(id: "global") {
+    totalProposals
+    totalVotes
+    totalDeposits
+    totalWithdrawals
+    totalSwaps
+    cumulativeAmount0In
+    cumulativeAmount1In
+  }
+}
