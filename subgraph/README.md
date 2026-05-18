@@ -40,10 +40,7 @@ jq '.abi' out/RWAmmPool.sol/RWAmmPool.json     > subgraph/abis/RWAmmPool.json
 
 ## Step 2 — fill in deployed addresses
 
-In `subgraph.yaml`, replace the three placeholder
-`address: "0x0000…0000"` values and the `startBlock: 0` values with your
-Arbitrum Sepolia deployment address and the block it was deployed at
-(use the deployment block to avoid scanning from genesis).
+**Done.** The `subgraph.yaml` file has already been updated with the verified addresses and the starting block (`10872187`) from the Arbitrum Sepolia deployment. No further action is needed here unless redeploying from scratch.
 
 ## Step 3 — codegen, build, deploy
 
