@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Contracts: build, full test suite, coverage gate, gas benchmark
+  # ---------------------------------------------------------------------------
+  foundry:
+    name: Foundry build / test / coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Run tests
+        run: forge test -vv
+
+      - name: Gas benchmark (Yul vs Solidity)
+        run: forge test --match-contract YulVsSolidityGasBenchmark -vv
+
+      - name: Coverage (+ enforce >=90% via coverage.sh)
+        run: |
+          chmod +x script/coverage.sh
+          ./script/coverage.sh
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: |
+            coverage/REPORT.md
+            coverage/RAW.txt
+            lcov.info
+
+  # ---------------------------------------------------------------------------
+  # Static analysis: Slither must report 0 High / 0 Medium
+  # ---------------------------------------------------------------------------
+  slither:
+    name: Slither static analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Run Slither
+        uses: crytic/slither-action@v0.4.0
+        with:
+          fail-on: medium
+          slither-args: --exclude-dependencies --filter-paths "lib/|test/|script/"
+
+  # ---------------------------------------------------------------------------
+  # Lint: solidity formatting + solhint + frontend prettier
+  # ---------------------------------------------------------------------------
+  lint:
+    name: Lint (forge fmt / solhint / prettier)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: forge fmt check
+        run: forge fmt --check
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: solhint
+        run: |
+          npm install -g solhint@5
+          solhint "src/**/*.sol"
+
+      - name: Prettier (frontend)
+        run: |
+          cd rwa-frontend
+          npm install
+          npx prettier --check "src/**/*.{js,jsx}"
