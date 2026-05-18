@@ -1,0 +1,376 @@
+Compiling 142 files with Solc 0.8.24
+Solc 0.8.24 finished in 4.25s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> script/Deploy.s.sol:285:5:
+    |
+285 |     function _printDeployment(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Analysing contracts...
+Running tests...
+
+Ran 2 tests for test/fork/ArbitrumSequencer.fork.t.sol:ArbitrumSequencer_Fork
+[PASS] test_SequencerCheck_PassesWhenUpAndPastGrace() (gas: 2416)
+[PASS] test_SequencerCheck_RevertsWhenStartedAtRecent() (gas: 2415)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.88ms (521.30µs CPU time)
+
+Ran 1 test for test/fork/ArbitrumUSDC.fork.t.sol:ArbitrumUSDC_Fork
+[PASS] test_USDC_TransferFromWhaleWorks() (gas: 2373)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 946.70µs (127.80µs CPU time)
+
+Ran 4 tests for test/vulns/AccessControlCaseStudy.t.sol:AccessControlCaseStudy
+[PASS] test_FixedVault_AttackerCannotWithdraw() (gas: 16562)
+[PASS] test_FixedVault_OwnerCanWithdraw() (gas: 21113)
+[PASS] test_FixedVault_PhishingAttemptFails() (gas: 179855)
+[PASS] test_VulnerableVault_DrainedViaTxOriginPhishing() (gas: 187434)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.98ms (1.95ms CPU time)
+
+Ran 4 tests for test/vulns/ReentrancyCaseStudy.t.sol:ReentrancyCaseStudy
+[PASS] test_FixedEscrow_BalanceUntouchedByFailedAttack() (gas: 270648)
+[PASS] test_FixedEscrow_DepositWithdrawWorks() (gas: 62098)
+[PASS] test_FixedEscrow_ReentrancyAttempt_Reverts() (gas: 268159)
+[PASS] test_VulnerableEscrow_DrainedByReentrancy() (gas: 283327)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.01ms (2.45ms CPU time)
+
+Ran 1 test for test/fork/MainnetChainlinkEthUsd.fork.t.sol:MainnetChainlinkEthUsd_Fork
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 1.73ms (0.00ns CPU time)
+
+Ran 1 test for test/fork/MainnetUniswapV2.fork.t.sol:MainnetUniswapV2_Fork
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 1.02ms (0.00ns CPU time)
+
+Ran 1 test for test/unit/Governance.t.sol:Governance_FullLifecycle
+[PASS] test_FullLifecycle_AirdropSweep() (gas: 408749)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 26.67ms (7.56ms CPU time)
+
+Ran 7 tests for test/unit/MerkleAirdrop.t.sol:MerkleAirdrop_Unit
+[PASS] test_Claim_RevertAfterDeadline() (gas: 23884)
+[PASS] test_Claim_RevertOnDoubleClaim() (gas: 93282)
+[PASS] test_Claim_RevertOnInvalidProof() (gas: 24735)
+[PASS] test_Claim_Success() (gas: 90674)
+[PASS] test_Pause_BlocksClaim() (gas: 45320)
+[PASS] test_Sweep_RevertBeforeDeadline() (gas: 18766)
+[PASS] test_Sweep_TransfersToTreasury() (gas: 130854)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 51.82ms (39.44ms CPU time)
+
+Ran 8 tests for test/unit/RWAVault.t.sol:RWAVault_Unit
+[PASS] test_DecimalsOffset_Is6() (gas: 6089)
+[PASS] test_Decimals_Is24() (gas: 6065)
+[PASS] test_Deposit_MintsShares() (gas: 116581)
+[PASS] test_NotifyRewardAmount_EmitsEvent() (gas: 30057)
+[PASS] test_NotifyRewardAmount_RevertWhenNotDistributor() (gas: 16501)
+[PASS] test_PreviewDeposit_LessThanOrEqualDeposit() (gas: 115484)
+[PASS] test_PreviewWithdraw_GreaterThanOrEqualWithdraw() (gas: 138924)
+[PASS] test_Withdraw_BurnsShares() (gas: 139697)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 58.01ms (46.13ms CPU time)
+
+Ran 7 tests for test/unit/RewardDistributor.t.sol:RewardDistributor_Unit
+[PASS] test_Drip_CapsAtPeriodFinish() (gas: 190389)
+[PASS] test_Drip_NoopWhenNothingPending() (gas: 14056)
+[PASS] test_Drip_TransfersAndNotifies() (gas: 217114)
+[PASS] test_Fund_PullsTokens() (gas: 90779)
+[PASS] test_RecoverUnstreamed_RevertWhenExceedsReserve() (gas: 99255)
+[PASS] test_StartEpoch_RevertWhenActive() (gas: 190920)
+[PASS] test_StartEpoch_SetsRate() (gas: 169129)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 59.86ms (47.61ms CPU time)
+
+Ran 9 tests for test/unit/AssetFactory.t.sol:AssetFactory_Unit
+[PASS] test_DeployClone_DelegatecallsImplementation() (gas: 425270)
+[PASS] test_DeployClone_Success() (gas: 129680)
+[PASS] test_DeployCreate_IncrementsIndex() (gas: 976745)
+[PASS] test_DeployCreate_RevertWhenNotDeployer() (gas: 52468)
+[PASS] test_DeployCreate_Success() (gas: 544239)
+[PASS] test_DeploySolidity_Success() (gas: 510794)
+[PASS] test_DeployYul_AddressMatchesPrediction() (gas: 524413)
+[PASS] test_DeployYul_RevertOnDuplicateSalt() (gas: 522616)
+[PASS] test_DeployYul_Success() (gas: 523562)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 71.38ms (58.24ms CPU time)
+
+Ran 1 test for test/unit/YulVsSolidityGasBenchmark.t.sol:YulVsSolidityGasBenchmark
+[PASS] test_Benchmark_YulVsSolidity_Deployment() (gas: 969872)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 18.34ms (5.10ms CPU time)
+
+Ran 23 tests for test/unit/CoverageClosers.t.sol:Coverage_Closers
+[PASS] test_Distributor_Constructor_RevertOnZeroAddresses() (gas: 65207)
+[PASS] test_Distributor_Fund_RevertOnZeroAmount() (gas: 176697)
+[PASS] test_Distributor_RecoverUnstreamed_RevertOnZeroAmount() (gas: 235413)
+[PASS] test_Distributor_RecoverUnstreamed_RevertOnZeroTo() (gas: 233295)
+[PASS] test_Distributor_RecoverUnstreamed_Success() (gas: 269104)
+[PASS] test_Distributor_StartEpoch_RevertOnZeroAmount() (gas: 19615)
+[PASS] test_Distributor_StartEpoch_RevertOnZeroDuration() (gas: 233298)
+[PASS] test_Distributor_StartEpoch_RevertWhenExceedsReserve() (gas: 237040)
+[PASS] test_GovToken_DelegationCheckpointsViaUpdate() (gas: 187463)
+[PASS] test_GovToken_NoncesOverride() (gas: 10688)
+[PASS] test_GovToken_RevertOnZeroRecipientConstructor() (gas: 90307)
+[PASS] test_GovToken_RevertOnZeroSupplyConstructor() (gas: 92538)
+[PASS] test_GovToken_TransferExercisesUpdateOverride() (gas: 54684)
+[PASS] test_Oracle_Constructor_RevertOnZeroAdmin() (gas: 39005)
+[PASS] test_Oracle_RemoveFeed() (gas: 1336694)
+[PASS] test_Oracle_RemoveFeed_RevertWhenNotConfigured() (gas: 858380)
+[PASS] test_Oracle_RemoveFeed_RevertWhenNotManager() (gas: 18607)
+[PASS] test_Oracle_SetFeed_RevertOnStalenessTooLarge() (gas: 1296365)
+[PASS] test_Oracle_SetFeed_RevertOnZeroToken() (gas: 455134)
+[PASS] test_Oracle_SetSequencerFeed() (gas: 24130)
+[PASS] test_Oracle_SetSequencerFeed_RevertWhenNotAdmin() (gas: 16415)
+[PASS] test_Timelock_AcceptsExactlyMinDelay() (gas: 2294116)
+[PASS] test_Timelock_RevertWhenMinDelayTooShort() (gas: 118597)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 94.23ms (101.37ms CPU time)
+
+Ran 13 tests for test/unit/IssuerLicenseNFT.t.sol:IssuerLicenseNFT_Unit
+[PASS] test_IsActiveIssuer_FalseAfterExpiry() (gas: 16159)
+[PASS] test_IsActiveIssuer_FalseAfterRevoke() (gas: 38882)
+[PASS] test_IsActiveIssuer_FalseWhenNoLicense() (gas: 10673)
+[PASS] test_IssueLicense_RevertOnPastExpiry() (gas: 20709)
+[PASS] test_IssueLicense_RevertOnZeroIssuer() (gas: 15151)
+[PASS] test_IssueLicense_RevertWhenAlreadyIssued() (gas: 20501)
+[PASS] test_IssueLicense_RevertWhenNotManager() (gas: 19530)
+[PASS] test_IssueLicense_Success() (gas: 149454)
+[PASS] test_RevokeLicense_BurnsAndClearsMapping() (gas: 43416)
+[PASS] test_RevokeLicense_RevertWhenNotManager() (gas: 22528)
+[PASS] test_Soulbound_AllowsBurn() (gas: 23902)
+[PASS] test_Soulbound_RevertOnSafeTransfer() (gas: 20832)
+[PASS] test_Soulbound_RevertOnTransfer() (gas: 20814)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 20.56ms (31.70ms CPU time)
+
+Ran 12 tests for test/unit/RWAmmPool.t.sol:RWAmmPool_Unit
+[PASS] test_AddLiquidity_FirstDeposit_LocksMinimum() (gas: 253275)
+[PASS] test_AddLiquidity_RevertOnDeadlinePast() (gas: 20437)
+[PASS] test_AddLiquidity_SecondDeposit_ProRata() (gas: 284559)
+[PASS] test_RemoveLiquidity_ReturnsProRata() (gas: 292915)
+[PASS] test_RemoveLiquidity_RevertOnSlippageA() (gas: 290840)
+[PASS] test_Skim_TransfersExcess() (gas: 474742)
+[PASS] test_Swap_RevertOnInvalidTokenIn() (gas: 256239)
+[PASS] test_Swap_RevertOnRecipientIsPoolToken() (gas: 475935)
+[PASS] test_Swap_RevertOnSlippage() (gas: 475661)
+[PASS] test_Swap_Token0ForToken1() (gas: 531190)
+[PASS] test_Swap_Token1ForToken0() (gas: 506509)
+[PASS] test_Sync_RealignsReserves() (gas: 448906)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 159.74ms (84.93ms CPU time)
+
+Ran 3 tests for test/fuzz/GovernanceVotingPower.fuzz.t.sol:GovernanceVotingPower_Fuzz
+[PASS] testFuzz_DelegationTransfersVotingPower(uint256) (runs: 256, μ: 132059, ~: 132282)
+[PASS] testFuzz_PastVotesSnapshotConsistent(uint256,uint8) (runs: 256, μ: 128560, ~: 128363)
+[PASS] testFuzz_VotingPowerEqualsDelegatedBalance(uint256) (runs: 256, μ: 125905, ~: 126128)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 216.48ms (408.16ms CPU time)
+
+Ran 3 tests for test/fuzz/VaultDeposit.fuzz.t.sol:VaultDeposit_Fuzz
+[PASS] testFuzz_DepositMintsExpectedShares(uint256) (runs: 256, μ: 186435, ~: 186727)
+[PASS] testFuzz_DepositWithdrawRoundTrip(uint256) (runs: 256, μ: 203705, ~: 203925)
+[PASS] testFuzz_WithdrawNeverExceedsDeposit(uint256) (runs: 256, μ: 186959, ~: 187251)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 268.90ms (523.52ms CPU time)
+
+Ran 17 tests for test/unit/RWAToken.admin.t.sol:RWAToken_AdminAndViews
+[PASS] test_Mint_UsesUpdatedPoRFeedAfterSwap() (gas: 581673)
+[PASS] test_Pause_RevertWhenNotPauser() (gas: 21500)
+[PASS] test_SetIssuerLicense_RevertOnZero() (gas: 19099)
+[PASS] test_SetIssuerLicense_RevertWhenNotAdmin() (gas: 24062)
+[PASS] test_SetIssuerLicense_Success() (gas: 2728417)
+[PASS] test_SetMaxStaleness_RevertOnZero() (gas: 20273)
+[PASS] test_SetMaxStaleness_RevertWhenNotAdmin() (gas: 21935)
+[PASS] test_SetMaxStaleness_RevertWhenTooLong() (gas: 20285)
+[PASS] test_SetMaxStaleness_Success() (gas: 27001)
+[PASS] test_SetPoRFeed_RevertOnZero() (gas: 19232)
+[PASS] test_SetPoRFeed_RevertWhenNotAdmin() (gas: 462273)
+[PASS] test_SetPoRFeed_Success() (gas: 475820)
+[PASS] test_Unpause_RestoresTransfers() (gas: 147204)
+[PASS] test_Unpause_RevertWhenNotPauser() (gas: 51586)
+[PASS] test_View_MaxStaleness() (gas: 12953)
+[PASS] test_View_PorFeedDecimals() (gas: 13027)
+[PASS] test_View_ReservesScaled() (gas: 28949)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 325.92ms (84.55ms CPU time)
+
+Ran 16 tests for test/unit/RWAToken.t.sol:RWAToken_Unit
+[PASS] test_BurnFrom_RespectsAllowance() (gas: 126104)
+[PASS] test_Burn_Success() (gas: 111646)
+[PASS] test_Initialize_RevertOnDoubleInit() (gas: 29156)
+[PASS] test_Initialize_RevertOnStalenessTooLong() (gas: 3647616)
+[PASS] test_Initialize_RevertOnZeroAdmin() (gas: 3645856)
+[PASS] test_Initialize_StateSetCorrectly() (gas: 57271)
+[PASS] test_Mint_RevertOnZeroAmount() (gas: 24026)
+[PASS] test_Mint_RevertOnZeroRecipient() (gas: 21826)
+[PASS] test_Mint_RevertWhenInsufficientReserves() (gas: 55292)
+[PASS] test_Mint_RevertWhenLicenseExpired() (gas: 54766)
+[PASS] test_Mint_RevertWhenLicenseRevoked() (gas: 56692)
+[PASS] test_Mint_RevertWhenNotMinter() (gas: 26734)
+[PASS] test_Mint_RevertWhenPoRStale() (gas: 57184)
+[PASS] test_Mint_RevertWhenPoRStaleRound() (gas: 54304)
+[PASS] test_Mint_Success() (gas: 106122)
+[PASS] test_Pause_BlocksTransfers() (gas: 135793)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 331.37ms (82.65ms CPU time)
+
+Ran 11 tests for test/unit/AssetFactory.branches.t.sol:AssetFactory_Branches
+[PASS] test_AllAssetsLength_TracksEveryPath() (gas: 1508139)
+[PASS] test_AllAssets_IndexableAfterDeploy() (gas: 513537)
+[PASS] test_Constructor_RevertOnZeroAdmin() (gas: 63503)
+[PASS] test_Constructor_RevertOnZeroImplementation() (gas: 63436)
+[PASS] test_DeployClone_RevertOnDuplicateSalt() (gas: 135316)
+[PASS] test_DeployClone_RevertWhenNotDeployer() (gas: 19352)
+[PASS] test_DeploySolidity_RevertOnDuplicateSalt() (gas: 515406)
+[PASS] test_DeploySolidity_RevertWhenNotDeployer() (gas: 52741)
+[PASS] test_DeployYul_RevertWhenNotDeployer() (gas: 52807)
+[PASS] test_PredictYulAddress_DiffersBySalt() (gas: 60484)
+[PASS] test_PredictYulAddress_MatchesDeploySolidityNot() (gas: 524397)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 810.88ms (57.25ms CPU time)
+
+Ran 4 tests for test/fuzz/AmmSwap.fuzz.t.sol:AmmSwap_Fuzz
+[PASS] testFuzz_GetAmountOutBoundedByReserve(uint256) (runs: 256, μ: 13329, ~: 12812)
+[PASS] testFuzz_GetAmountOutNotZeroForReasonableInputs(uint256) (runs: 256, μ: 13953, ~: 14262)
+[PASS] testFuzz_RoundTripSwapLoses(uint256) (runs: 256, μ: 366671, ~: 366749)
+[PASS] testFuzz_SwapPreservesKMonotonic(uint256,bool) (runs: 256, μ: 315826, ~: 316223)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 815.27ms (1.37s CPU time)
+
+Ran 10 tests for test/unit/RWATokenV2.t.sol:RWATokenV2_Upgrade
+[PASS] test_Upgrade_PreservesState() (gas: 96530)
+[PASS] test_Upgrade_RevertOnDoubleInitializeV2() (gas: 67164)
+[PASS] test_Upgrade_RevertWhenNotUpgrader() (gas: 28116)
+[PASS] test_Upgrade_Succeeds() (gas: 68813)
+[PASS] test_V2_FrozenAccount_CanStillBeBurned() (gas: 124223)
+[PASS] test_V2_InitializeV2_SkipsRoleGrantOnZeroFreezer() (gas: 51921)
+[PASS] test_V2_SetFrozen_BlocksTransferFrom() (gas: 102995)
+[PASS] test_V2_SetFrozen_BlocksTransferTo() (gas: 102960)
+[PASS] test_V2_SetFrozen_RevertWhenNotFreezer() (gas: 77036)
+[PASS] test_V2_Unfreeze_RestoresTransfer() (gas: 123362)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 815.40ms (64.93ms CPU time)
+
+Ran 1 test for test/invariant/Token.invariant.t.sol:Token_Invariant
+[PASS] invariant_TotalSupplyEqualsKnownBalances() (runs: 32, calls: 2048, reverts: 0)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| TokenHandler | burn     | 979   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| TokenHandler | transfer | 1069  | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 801.66ms (782.73ms CPU time)
+
+Ran 2 tests for test/invariant/Amm.invariant.t.sol:Amm_Invariant
+[PASS] invariant_KNeverDecreasesOnSwap() (runs: 32, calls: 2048, reverts: 0)
+
+╭------------+-----------------+-------+---------+----------╮
+| Contract   | Selector        | Calls | Reverts | Discards |
++===========================================================+
+| AmmHandler | addLiquidity    | 650   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AmmHandler | removeLiquidity | 717   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AmmHandler | swap            | 681   | 0       | 0        |
+╰------------+-----------------+-------+---------+----------╯
+
+[PASS] invariant_LpSupplyAccountedFor() (runs: 32, calls: 2048, reverts: 0)
+
+╭------------+-----------------+-------+---------+----------╮
+| Contract   | Selector        | Calls | Reverts | Discards |
++===========================================================+
+| AmmHandler | addLiquidity    | 650   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AmmHandler | removeLiquidity | 717   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AmmHandler | swap            | 681   | 0       | 0        |
+╰------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.11s (4.05s CPU time)
+
+Ran 13 tests for test/unit/PriceOracle.t.sol:PriceOracle_Unit
+[PASS] test_GetPrice_Normalizes_24DecFeed_To18() (gas: 78117)
+[PASS] test_GetPrice_Normalizes_8DecFeed_To18() (gas: 78240)
+[PASS] test_GetPrice_RevertOnIncompleteRound() (gas: 75937)
+[PASS] test_GetPrice_RevertOnNonPositive() (gas: 81202)
+[PASS] test_GetPrice_RevertOnStale() (gas: 82011)
+[PASS] test_GetPrice_RevertOnStaleRound() (gas: 81427)
+[PASS] test_GetPrice_RevertOnUnconfigured() (gas: 15233)
+[PASS] test_GetPrice_RevertWhenSequencerDown() (gas: 98639)
+[PASS] test_GetPrice_RevertWhenSequencerInGrace() (gas: 78476)
+[PASS] test_GetPrice_SequencerCheckSkippedWhenFeedZero() (gas: 1908832)
+[PASS] test_GetPrice_Success_18DecFeed() (gas: 77333)
+[PASS] test_GetValueE18_AccountsForTokenDecimals() (gas: 79589)
+[PASS] test_GetValueE18_With6DecToken() (gas: 80562)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 3.31s (77.34ms CPU time)
+
+Ran 3 tests for test/invariant/Vault.invariant.t.sol:Vault_Invariant
+[PASS] invariant_InflationAttackResisted() (runs: 32, calls: 2048, reverts: 0)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| VaultHandler | deposit  | 692   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | donate   | 699   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | withdraw | 657   | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+[PASS] invariant_PreviewDepositRoundsDown() (runs: 32, calls: 2048, reverts: 0)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| VaultHandler | deposit  | 692   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | donate   | 699   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | withdraw | 657   | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+[PASS] invariant_PreviewWithdrawRoundsUp() (runs: 32, calls: 2048, reverts: 0)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| VaultHandler | deposit  | 692   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | donate   | 699   | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | withdraw | 657   | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 3.27s (6.41s CPU time)
+
+Ran 1 test for test/invariant/Treasury.invariant.t.sol:Treasury_Invariant
+[PASS] invariant_TreasuryAccountingHolds() (runs: 32, calls: 2048, reverts: 0)
+
+╭-----------------+----------+-------+---------+----------╮
+| Contract        | Selector | Calls | Reverts | Discards |
++=========================================================+
+| TreasuryHandler | deposit  | 1026  | 0       | 0        |
+|-----------------+----------+-------+---------+----------|
+| TreasuryHandler | withdraw | 1022  | 0       | 0        |
+╰-----------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.93s (3.91s CPU time)
+
+Ran 27 test suites in 3.93s (17.58s CPU time): 176 tests passed, 0 failed, 2 skipped (178 total tests)
+Wrote LCOV report.
+
+╭------------------------------------+------------------+------------------+-----------------+-----------------╮
+| File                               | % Lines          | % Statements     | % Branches      | % Funcs         |
++==============================================================================================================+
+| src/airdrop/MerkleAirdrop.sol      | 94.29% (33/35)   | 83.72% (36/43)   | 40.00% (4/10)   | 83.33% (5/6)    |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/amm/RWAmmPool.sol              | 96.92% (126/130) | 88.30% (166/188) | 40.54% (15/37)  | 94.44% (17/18)  |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/factory/AssetFactory.sol       | 85.29% (58/68)   | 85.51% (59/69)   | 50.00% (4/8)    | 87.50% (7/8)    |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/governance/GovernanceToken.sol | 100.00% (8/8)    | 100.00% (8/8)    | 100.00% (2/2)   | 100.00% (3/3)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/governance/RWAGovernor.sol     | 71.43% (15/21)   | 80.95% (17/21)   | 100.00% (0/0)   | 60.00% (6/10)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/governance/RWATimelock.sol     | 100.00% (3/3)    | 100.00% (2/2)    | 100.00% (1/1)   | 100.00% (1/1)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/oracle/PriceOracle.sol         | 100.00% (57/57)  | 92.59% (75/81)   | 70.00% (14/20)  | 100.00% (8/8)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/tokens/IssuerLicenseNFT.sol    | 93.33% (28/30)   | 92.31% (36/39)   | 85.71% (6/7)    | 83.33% (5/6)    |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/tokens/RWAToken.sol            | 97.85% (91/93)   | 92.04% (104/113) | 76.19% (16/21)  | 100.00% (20/20) |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/tokens/RWATokenV2.sol          | 100.00% (15/15)  | 100.00% (14/14)  | 100.00% (4/4)   | 100.00% (5/5)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/vault/RWAVault.sol             | 100.00% (9/9)    | 85.71% (6/7)     | 0.00% (0/1)     | 100.00% (3/3)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| src/vault/RewardDistributor.sol    | 100.00% (45/45)  | 100.00% (53/53)  | 100.00% (11/11) | 100.00% (6/6)   |
+|------------------------------------+------------------+------------------+-----------------+-----------------|
+| Total                              | 94.94% (488/514) | 90.28% (576/638) | 63.11% (77/122) | 91.49% (86/94)  |
+╰------------------------------------+------------------+------------------+-----------------+-----------------╯

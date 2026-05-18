@@ -1,0 +1,236 @@
+'forge clean' running (wd: C:\Users\User\Documents\rwa_protocol)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: C:\Users\User\Documents\rwa_protocol)
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in RWAmmPool._burnLP(address) (src/amm/RWAmmPool.sol#306-325):
+	External calls:
+	- token0.safeTransfer(to,amount0) (src/amm/RWAmmPool.sol#319)
+	- token1.safeTransfer(to,amount1) (src/amm/RWAmmPool.sol#320)
+	State variables written after the call(s):
+	- _update(token0.balanceOf(address(this)),token1.balanceOf(address(this))) (src/amm/RWAmmPool.sol#322)
+		- _blockTimestampLast = uint32(block.timestamp) (src/amm/RWAmmPool.sol#333)
+	- _update(token0.balanceOf(address(this)),token1.balanceOf(address(this))) (src/amm/RWAmmPool.sol#322)
+		- _reserve0 = uint112(balance0) (src/amm/RWAmmPool.sol#331)
+	- _update(token0.balanceOf(address(this)),token1.balanceOf(address(this))) (src/amm/RWAmmPool.sol#322)
+		- _reserve1 = uint112(balance1) (src/amm/RWAmmPool.sol#332)
+Reentrancy in RWAmmPool.addLiquidity(uint256,uint256,uint256,uint256,address,uint256) (src/amm/RWAmmPool.sol#116-140):
+	External calls:
+	- token0.safeTransferFrom(msg.sender,address(this),amount0Used) (src/amm/RWAmmPool.sol#136)
+	- token1.safeTransferFrom(msg.sender,address(this),amount1Used) (src/amm/RWAmmPool.sol#137)
+	State variables written after the call(s):
+	- liquidity = _mintLP(to) (src/amm/RWAmmPool.sol#139)
+		- _balances[from] = fromBalance - value (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#195)
+		- _balances[to] += value (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#206-207)
+	- liquidity = _mintLP(to) (src/amm/RWAmmPool.sol#139)
+		- _totalSupply += value (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#188)
+		- _totalSupply -= value (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#200-201)
+Reentrancy in AssetFactory.deploySolidity(bytes32,bytes) (src/factory/AssetFactory.sol#146-159):
+	External calls:
+	- proxy = address(new ERC1967Proxy(implementation,initData)) (src/factory/AssetFactory.sol#155)
+	State variables written after the call(s):
+	- allAssets.push(proxy) (src/factory/AssetFactory.sol#157)
+Reentrancy in RewardDistributor.fund(uint256) (src/vault/RewardDistributor.sol#50-55):
+	External calls:
+	- rewardToken.safeTransferFrom(msg.sender,address(this),amount) (src/vault/RewardDistributor.sol#52)
+	State variables written after the call(s):
+	- unstreamedReserve += amount (src/vault/RewardDistributor.sol#53)
+Reentrancy in RWAmmPool.swap(uint256,uint256,address,address,uint256) (src/amm/RWAmmPool.sol#169-200):
+	External calls:
+	- IERC20(tokenIn).safeTransferFrom(msg.sender,address(this),amountIn) (src/amm/RWAmmPool.sol#192)
+	- token1.safeTransfer(to,amountOut) (src/amm/RWAmmPool.sol#193)
+	- token0.safeTransfer(to,amountOut) (src/amm/RWAmmPool.sol#193)
+	State variables written after the call(s):
+	- _verifyKAndSync(zeroForOne,amountIn) (src/amm/RWAmmPool.sol#196)
+		- _blockTimestampLast = uint32(block.timestamp) (src/amm/RWAmmPool.sol#333)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in IssuerLicenseNFT.issueLicense(address,string,uint64) (src/tokens/IssuerLicenseNFT.sol#47-68):
+	External calls:
+	- _safeMint(issuer,tokenId) (src/tokens/IssuerLicenseNFT.sol#66)
+		- retval = IERC721Receiver(to).onERC721Received(_msgSender(),from,tokenId,data) (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#458-468)
+	Event emitted after the call(s):
+	- LicenseIssued(issuer,tokenId,jurisdiction,expiresAt) (src/tokens/IssuerLicenseNFT.sol#67)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+MerkleAirdrop.constructor(IERC20,bytes32,uint64,address,address) (src/airdrop/MerkleAirdrop.sol#40-60) uses timestamp for comparisons
+	Dangerous comparisons:
+	- claimDeadline_ <= block.timestamp (src/airdrop/MerkleAirdrop.sol#51)
+MerkleAirdrop.claim(uint256,address,uint256,bytes32[]) (src/airdrop/MerkleAirdrop.sol#68-86) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > claimDeadline (src/airdrop/MerkleAirdrop.sol#74)
+MerkleAirdrop.sweep() (src/airdrop/MerkleAirdrop.sol#92-100) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= claimDeadline (src/airdrop/MerkleAirdrop.sol#93)
+RWAmmPool.quote(uint256,uint256,uint256) (src/amm/RWAmmPool.sol#86-96) uses timestamp for comparisons
+	Dangerous comparisons:
+	- reserveA == 0 || reserveB == 0 (src/amm/RWAmmPool.sol#94)
+RWAmmPool.removeLiquidity(uint256,uint256,uint256,address,uint256) (src/amm/RWAmmPool.sol#142-164) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount0Out < amount0Min (src/amm/RWAmmPool.sol#162)
+	- amount1Out < amount1Min (src/amm/RWAmmPool.sol#163)
+RWAmmPool._calcOptimal(uint256,uint256,uint256,uint256,uint112,uint112) (src/amm/RWAmmPool.sol#253-275) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r0 == 0 && r1 == 0 (src/amm/RWAmmPool.sol#262)
+	- amount1Optimal <= amount1Desired (src/amm/RWAmmPool.sol#266)
+	- amount1Optimal < amount1Min (src/amm/RWAmmPool.sol#267)
+	- amount0Optimal < amount0Min (src/amm/RWAmmPool.sol#271)
+RWAmmPool._mintLP(address) (src/amm/RWAmmPool.sol#277-304) uses timestamp for comparisons
+	Dangerous comparisons:
+	- supply == 0 (src/amm/RWAmmPool.sol#286)
+	- liquidity <= MINIMUM_LIQUIDITY (src/amm/RWAmmPool.sol#288)
+	- liquidity == 0 (src/amm/RWAmmPool.sol#298)
+	- liq0 < liq1 (src/amm/RWAmmPool.sol#294)
+RWAmmPool._burnLP(address) (src/amm/RWAmmPool.sol#306-325) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount0 == 0 || amount1 == 0 (src/amm/RWAmmPool.sol#316)
+RWAmmPool._sqrt(uint256) (src/amm/RWAmmPool.sol#338-350) uses timestamp for comparisons
+	Dangerous comparisons:
+	- y > 3 (src/amm/RWAmmPool.sol#339)
+	- x < z (src/amm/RWAmmPool.sol#342)
+	- y != 0 (src/amm/RWAmmPool.sol#347)
+PriceOracle.getPrice(address) (src/oracle/PriceOracle.sol#113-140) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp - updatedAt > staleness (src/oracle/PriceOracle.sol#135)
+PriceOracle._checkSequencer() (src/oracle/PriceOracle.sol#151-166) uses timestamp for comparisons
+	Dangerous comparisons:
+	- elapsed <= SEQ_GRACE_PERIOD (src/oracle/PriceOracle.sol#163)
+IssuerLicenseNFT.issueLicense(address,string,uint64) (src/tokens/IssuerLicenseNFT.sol#47-68) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt != 0 && expiresAt <= block.timestamp (src/tokens/IssuerLicenseNFT.sol#54)
+IssuerLicenseNFT.isActiveIssuer(address) (src/tokens/IssuerLicenseNFT.sol#83-89) uses timestamp for comparisons
+	Dangerous comparisons:
+	- exp != 0 && block.timestamp > exp (src/tokens/IssuerLicenseNFT.sol#87)
+RWAToken._readScaledReserves(RWAToken.RWATokenStorage) (src/tokens/RWAToken.sol#215-233) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp - updatedAt > $.maxStaleness (src/tokens/RWAToken.sol#228)
+RewardDistributor.startEpoch(uint256,uint256) (src/vault/RewardDistributor.sol#57-78) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < periodFinish (src/vault/RewardDistributor.sol#64)
+RewardDistributor.drip() (src/vault/RewardDistributor.sol#80-91) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount < 1 (src/vault/RewardDistributor.sol#82)
+	- block.timestamp < periodFinish (src/vault/RewardDistributor.sol#84)
+RewardDistributor.pendingDrip() (src/vault/RewardDistributor.sol#93-97) uses timestamp for comparisons
+	Dangerous comparisons:
+	- nowCapped <= lastDripAt (src/vault/RewardDistributor.sol#95)
+	- block.timestamp < periodFinish (src/vault/RewardDistributor.sol#94)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+AssetFactory.deployYul(bytes32,bytes) (src/factory/AssetFactory.sol#51-82) uses assembly
+	- INLINE ASM (src/factory/AssetFactory.sol#67-75)
+AssetFactory.computeAddressYul(bytes32,bytes32) (src/factory/AssetFactory.sol#86-101) uses assembly
+	- INLINE ASM (src/factory/AssetFactory.sol#91-100)
+AssetFactory.deployCreate(bytes) (src/factory/AssetFactory.sol#113-139) uses assembly
+	- INLINE ASM (src/factory/AssetFactory.sol#124-132)
+AssetFactory.deployClone(bytes32) (src/factory/AssetFactory.sol#167-187) uses assembly
+	- INLINE ASM (src/factory/AssetFactory.sol#172-183)
+RWAToken._getRWATokenStorage() (src/tokens/RWAToken.sol#65-67) uses assembly
+	- INLINE ASM (src/tokens/RWAToken.sol#66)
+RWATokenV2._getV2Storage() (src/tokens/RWATokenV2.sol#28-30) uses assembly
+	- INLINE ASM (src/tokens/RWATokenV2.sol#29)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: pragma
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/access/AccessControl.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/Governor.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/IGovernor.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/TimelockController.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/extensions/GovernorCountingSimple.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/extensions/GovernorSettings.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/extensions/GovernorTimelockControl.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotes.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/extensions/GovernorVotesQuorumFraction.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/utils/IVotes.sol#2-3)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/governance/utils/Votes.sol#2-3)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/IERC4626.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/IERC5805.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/IERC6372.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#2-3)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/proxy/Proxy.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155Receiver.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Votes.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC4626.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Burnable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Holder.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Address.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Nonces.sol#2-3)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Pausable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#3-5)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Strings.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#3-5)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/structs/Checkpoints.sol#3-5)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/structs/DoubleEndedQueue.sol#2-3)
+		-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/types/Time.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol#2-4)
+		-^0.8.20 (lib/openzeppelin-contracts-upgradeable/contracts/utils/introspection/ERC165Upgradeable.sol#2-4)
+	- Version constraint 0.8.24 is used by:
+		-0.8.24 (src/airdrop/MerkleAirdrop.sol#2)
+		-0.8.24 (src/amm/RWAmmPool.sol#2)
+		-0.8.24 (src/factory/AssetFactory.sol#2)
+		-0.8.24 (src/governance/GovernanceToken.sol#2)
+		-0.8.24 (src/governance/RWAGovernor.sol#2)
+		-0.8.24 (src/governance/RWATimelock.sol#2)
+		-0.8.24 (src/interfaces/IIssuerLicense.sol#2)
+		-0.8.24 (src/interfaces/IPriceOracle.sol#2)
+		-0.8.24 (src/interfaces/IProofOfReserveFeed.sol#2)
+		-0.8.24 (src/oracle/PriceOracle.sol#2)
+		-0.8.24 (src/tokens/IssuerLicenseNFT.sol#2)
+		-0.8.24 (src/tokens/RWAToken.sol#2)
+		-0.8.24 (src/tokens/RWATokenV2.sol#2)
+		-0.8.24 (src/vault/RWAVault.sol#2)
+		-0.8.24 (src/vault/RewardDistributor.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Detector: missing-inheritance
+RWAVault (src/vault/RWAVault.sol#15-45) should inherit from IRewardVault (src/vault/RewardDistributor.sol#9-11)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+INFO:Detectors:
+Detector: too-many-digits
+AssetFactory.deployClone(bytes32) (src/factory/AssetFactory.sol#167-187) uses literals with too many digits:
+	- mstore(uint256,uint256)(ptr_deployClone_asm_0,0x3d602d80600a3d3981f3363d3d373d3d3d363d73000000000000000000000000) (src/factory/AssetFactory.sol#174)
+AssetFactory.deployClone(bytes32) (src/factory/AssetFactory.sol#167-187) uses literals with too many digits:
+	- mstore(uint256,uint256)(ptr_deployClone_asm_0 + 0x28,0x5af43d82803e903d91602b57fd5bf30000000000000000000000000000000000) (src/factory/AssetFactory.sol#176)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#too-many-digits
+INFO:Slither:. analyzed (86 contracts with 101 detectors), 33 result(s) found

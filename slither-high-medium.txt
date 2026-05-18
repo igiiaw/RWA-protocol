@@ -1,0 +1,4 @@
+'forge clean' running (wd: C:\Users\User\Documents\rwa_protocol)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: C:\Users\User\Documents\rwa_protocol)
+INFO:Slither:. analyzed (86 contracts with 63 detectors), 0 result(s) found
